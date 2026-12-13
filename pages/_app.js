@@ -19,8 +19,9 @@ function App({ Component, pageProps }) {
 
 	return (
 		<EvaShell theme={THEME}>
-			{/* WebGPU grain, vignette and bloom; press P to toggle, ?post=0 to start without it. */}
-			<EvaPostLayer theme={THEME} />
+			{/* WebGPU grain, vignette and bloom; press P to toggle, ?post=0 to start without it.
+			    A page that shows a measurement patch sets `post = false`: the light must be plain. */}
+			{Component.post !== false && <EvaPostLayer theme={THEME} />}
 			<Component {...pageProps} />
 		</EvaShell>
 	);

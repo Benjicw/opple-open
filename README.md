@@ -20,6 +20,8 @@ Features
 - Flicker analysis (FFT, flicker index, IEEE 1789 risk)
 - CSV Export, graph export, printable reports
 - Memory Save/Recall, CIE reference illuminants (D, FL, LED)
+- Match: a display's white against a saved reference, the R, G and B gain
+  changes (0.1 %, with their uncertainty), ΔE2000 and ΔE76 (this fork; `docs/match.md`)
 
 Usage
 -----

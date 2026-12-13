@@ -29,13 +29,14 @@ const PROTO_MSG_LFRAG = 0xc0;
 const SATURATION_THRESHOLD = 65000;
 const CHANNEL_WAVELENGTHS = Object.freeze([450, 500, 550, 570, 600, 650]); // V, B, G, Y, O, R
 
-enum LightMode {
+export enum LightMode {
 	MONOCHROMATIC = 1,
 	INCANDESCENT = 2,
 	GENERAL = 3,
 }
 
-const tristimulusM = Object.freeze([
+/** Opple's band-to-XYZ matrices, one per LightMode (index mode - 1); 3 x 7 over V B G Y O R and C. */
+export const tristimulusM = Object.freeze([
 	Object.freeze([
 		[0.06023, 0.00106, 0.02108, 0.03673, 0.1683, 0.02001, 0],
 		[0.00652, 0.04478, 0.16998, -0.03268, 0.07425, 0.00739, 0],
@@ -147,7 +148,7 @@ function lpfCalcNext(a: number, prev: number, sample: number) {
 	return a * prev + (1.0 - a) * sample;
 }
 
-function parseMeasurementData(
+export function parseMeasurementData(
 	data: Uint8Array,
 	prevMeas: readonly number[],
 	coeff_a: number,
@@ -188,6 +189,9 @@ function parseMeasurementData(
 			O1,
 			R1,
 			C1,
+			// This sample alone, before the smoothing above, for tools that average for themselves (Match).
+			bands: [V0, B0, G0, Y0, O0, R0].map((c, i) => c * kSensor[i]),
+			bandUnit: kSensor.slice(0, 6),
 			...result,
 			temperature: C0,
 			eml: calcEml(result.CCT, V1, B1, G1, Y1, O1, R1, result.mode),

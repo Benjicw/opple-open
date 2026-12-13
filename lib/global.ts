@@ -4,6 +4,8 @@ import { createGlobalState } from 'react-hooks-global-state';
 import type { Paired } from './ble';
 import type { FlickerResult } from './flicker';
 import type { GelBrand } from './gels';
+// type only: match.ts reads lib/ble/lm3, which reads this module
+import type { MatchState } from './match';
 import type { TintScale } from './tint';
 
 export type LM3Measurement = {
@@ -15,6 +17,10 @@ export type LM3Measurement = {
 	O1: number;
 	R1: number;
 	temperature: number;
+	/** This sample alone, unsmoothed: counts x the unit's calibration factor, V B G Y O R. */
+	bands?: readonly number[];
+	/** One count of each band, in the units of `bands`. */
+	bandUnit?: readonly number[];
 	// calculated
 	mode: number;
 	Ex: number;
@@ -95,6 +101,8 @@ export type GlobalState = {
 	tintScale: TintScale;
 	/** The saved settings and memory have been read from localStorage (see loadConfig). */
 	configLoaded: boolean;
+	/** The Match page's saved whites, displays and choices. */
+	match: MatchState;
 	// Memory function
 	memory: Array<MemoryItem | RefMemoryItem | LM3MemoryItem>;
 };
@@ -155,6 +163,7 @@ const initialState: GlobalState = {
 	gelBrand: 'generic',
 	tintScale: 'adobe',
 	configLoaded: false,
+	match: { refs: [], displays: [], ref: null, display: 'assumed', hold: 'max', size: 16 },
 	// Memory feature
 	memory: [],
 	// The saved config is loaded after hydration by loadConfig(): reading it here would make
@@ -163,8 +172,8 @@ const initialState: GlobalState = {
 
 const { useGlobalState: _useGlobalState, getGlobalState, setGlobalState } = createGlobalState(initialState);
 
-type ConfigKey = 'avg' | 'hz' | 'sfx' | 'gelBrand' | 'tintScale' | 'memory';
-const configKeys: readonly ConfigKey[] = ['hz', 'avg', 'sfx', 'gelBrand', 'tintScale', 'memory'];
+type ConfigKey = 'avg' | 'hz' | 'sfx' | 'gelBrand' | 'tintScale' | 'memory' | 'match';
+const configKeys: readonly ConfigKey[] = ['hz', 'avg', 'sfx', 'gelBrand', 'tintScale', 'memory', 'match'];
 
 /**
  * Read the saved settings and memory from localStorage. Call once after hydration (the app
@@ -216,6 +225,7 @@ function saveConfig() {
 		gelBrand: getGlobalState('gelBrand'),
 		tintScale: getGlobalState('tintScale'),
 		memory: getGlobalState('memory'),
+		match: getGlobalState('match'),
 	};
 	localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(config));
 }

@@ -1,0 +1,9 @@
+site_name: Twin
+site_description: "The office's fork of open-light-master: Match brings a display's white to a saved reference with an OPPLE Light Master III (ADR 0055)"
+
+plugins:
+  - techdocs-core
+
+nav:
+  - Start here: index.md
+  - Match: match.md

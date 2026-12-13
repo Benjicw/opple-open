@@ -11,6 +11,7 @@ import {
 	Diff,
 	Lightbulb,
 	Map as MapIcon,
+	MonitorCheck,
 	Palette,
 	Rainbow,
 	Sprout,
@@ -58,6 +59,9 @@ export default function Home() {
 					</MenuItem>
 					<MenuItem href="/survey" jp="照度分布" icon={<MapIcon />}>
 						Survey
+					</MenuItem>
+					<MenuItem href="/match" jp="色合わせ" icon={<MonitorCheck />}>
+						Match
 					</MenuItem>
 					<MenuItem href="/text" jp="測定値" icon={<Brackets />}>
 						Text
