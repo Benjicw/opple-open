@@ -1,7 +1,11 @@
 Open Light Master
 =================
 
-https://open-light-master.vercel.app/
+https://opple-open.vercel.app/
+
+A modified version of the open source web app by https://github.com/OlliV/open-light-master.
+
+Added one tool: "Match"
 
 An open source "web app" for the Opple Light Master 3 (III).
 
